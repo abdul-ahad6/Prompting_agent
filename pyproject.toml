@@ -1,0 +1,67 @@
+[project]
+name = "promptagent"
+version = "0.1.0"
+description = "Multi-agent prompt engineering and optimization system"
+requires-python = ">=3.11"
+readme = "README.md"
+authors = [
+    {name = "Prompt Agent Team"}
+]
+
+dependencies = [
+    "openai>=1.12.0", # OpenRouter client (OpenAI-compatible)
+    "pydantic>=2.6.0", # Data validation and models
+    "pydantic-settings>=2.0.0", # Settings management
+    "langchain-core>=0.3.0", # LangChain core
+    "langchain-openai>=0.2.0", # OpenAI provider for LangChain
+    "langgraph>=0.2.0", # LangGraph for agent orchestration
+    "langgraph-checkpoint-sqlite>=2.0.0", # SQLite checkpointer for persistence
+    "typer>=0.9.0", # CLI framework
+    "rich>=13.7.0", # Terminal formatting and progress
+    "fastapi>=0.109.0", # Web API framework
+    "uvicorn>=0.27.0", # ASGI server
+    "sse-starlette>=1.8.0", # Server-Sent Events for real-time updates
+    "httpx>=0.26.0", # Async HTTP client
+    "python-dotenv>=1.0.0", # Environment variable management
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.0.0",
+    "pytest-asyncio>=0.23.0",
+    "pytest-cov>=4.1.0",
+    "ruff>=0.2.0",
+    "mypy>=1.8.0",
+]
+
+[project.scripts]
+promptagent = "prompt_agent.cli:app"
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/prompt_agent"]
+
+[tool.pytest.ini_options]
+asyncio_mode = "auto"
+testpaths = ["tests"]
+python_files = ["test_*.py"]
+python_classes = ["Test*"]
+python_functions = ["test_*"]
+pythonpath = ["src"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "N", "W", "UP"]
+ignore = ["E501"]
+
+[tool.mypy]
+python_version = "3.11"
+warn_return_any = true
+warn_unused_configs = true
+disallow_untyped_defs = true
