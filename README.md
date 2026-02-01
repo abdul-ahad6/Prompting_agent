@@ -1,4 +1,4 @@
-# Prompt Agent
+# Prompting Agent
 
 An AI agent that helps you create, test, and iterate on LLM prompts. It saves prompts as versioned artifacts, generates test samples, runs evaluations, and provides detailed performance analysis.
 
@@ -19,7 +19,7 @@ All sessions are logged and can be evaluated to measure agent performance.
 
 ```bash
 # Clone and install
-git clone https://github.com/yourusername/prompt-agent.git
+git clone https://github.com/abdul-ahad6/prompting_agent.git
 cd prompt-agent
 
 # Install with uv (recommended)
@@ -379,3 +379,25 @@ grep "tool_call_error" logs/prompt_agent_*.log
 ## License
 
 MIT License - see LICENSE file for details
+
+## FAQ
+
+### How do I get an OpenRouter API key?
+Visit [https://openrouter.ai/keys](https://openrouter.ai/keys) and sign in with your GitHub or Google account. Copy your API key and add it to your `.env` file as `OPENROUTER_API_KEY`.
+
+### Can I use other LLM providers?
+Yes! The agent is designed to be modular. You can configure different models in your `.env` file using the `AGENT_MODEL`, `TOOL_MODEL`, and `DEFAULT_RUN_MODEL` variables. See the Configuration section above for details.
+
+### How do I reset or clear all artifacts and logs?
+Simply delete the contents of the `data/`, `logs/`, and `evals/` directories. These are ignored by git and safe to remove for a fresh start.
+
+### Where can I get help or report issues?
+If you encounter problems, first check the Troubleshooting section above. For bugs or feature requests, open an issue on the [GitHub repository](https://github.com/abdul-ahad6/prompting_agent/issues).
+
+## Community & Support
+
+- **GitHub Issues:** [Report bugs or request features](https://github.com/abdul-ahad6/prompting_agent/issues)
+- **Discussions:** [Join the conversation](https://github.com/abdul-ahad6/prompting_agent/discussions)
+- **Contributing:** See the Contributing section above for guidelines.
+
+---
